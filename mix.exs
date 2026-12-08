@@ -128,7 +128,7 @@ defmodule NervesSystemDragonQ6a.MixProject do
       "fwup.conf",
       "grub.cfg",
       "LICENSES/*",
-      "linux-7.2.defconfig",
+      "linux-7.3.defconfig",
       "linux-hwdebug.config",
       "mix.exs",
       "nerves_defconfig",

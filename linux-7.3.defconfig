@@ -1199,8 +1199,7 @@ CONFIG_CRYPTO_GHASH_ARM64_CE=y
 CONFIG_CRYPTO_AES_ARM64_CE_BLK=y
 CONFIG_CRYPTO_AES_ARM64_BS=m
 CONFIG_CRYPTO_AES_ARM64_CE_CCM=y
-CONFIG_CRYPTO_DEV_QCE=m
-CONFIG_CRYPTO_DEV_QCOM_RNG=m
+CONFIG_HW_RANDOM_QCOM=m
 CONFIG_CRYPTO_DEV_CCREE=m
 CONFIG_CRYPTO_DEV_SA2UL=m
 CONFIG_DMA_RESTRICTED_POOL=y
@@ -1315,3 +1314,64 @@ CONFIG_DRIVER_DEFERRED_PROBE_TIMEOUT=60
 # CONFIG_ARM64_ERRATUM_3821522 is not set
 # CONFIG_HISILICON_ERRATUM_162100125 is not set
 # CONFIG_NET_VENDOR_ALIBABA is not set
+
+# Mainline 7.3 newly defaults these on. No node this board enables binds any
+# of them: the sc7280 LPASS clock controller node is "reserved", and the
+# firmware runs no OP-TEE for the PAS TEE backend (PAS goes through SCM). The
+# rest are clock, pinctrl and interconnect drivers for other Qualcomm SoCs,
+# errata for cores this SoC lacks (Cortex-A715/A720, NVIDIA Olympus, the R-Car
+# Gen4 GIC), a Moxa PCIe serial card driver and three empty vendor gates.
+# CONFIG_CLK_GLYMUR_CAMCC is not set
+# CONFIG_CLK_GLYMUR_EVACC is not set
+# CONFIG_CLK_GLYMUR_GPUCC is not set
+# CONFIG_CLK_GLYMUR_VIDEOCC is not set
+# CONFIG_CLK_HAWI_GCC is not set
+# CONFIG_CLK_HAWI_TCSRCC is not set
+# CONFIG_CLK_HAWI_VIDEOCC is not set
+# CONFIG_CLK_MAILI_VIDEOCC is not set
+# CONFIG_CLK_NORD_DISPCC is not set
+# CONFIG_CLK_NORD_GCC is not set
+# CONFIG_CLK_NORD_GPUCC is not set
+# CONFIG_CLK_NORD_TCSRCC is not set
+# CONFIG_CLK_SHIKRA_AUDIOCORECC is not set
+# CONFIG_CLK_SHIKRA_GCC is not set
+# CONFIG_MSM_GCC_8976 is not set
+# CONFIG_MSM_GPUCC_8998 is not set
+# CONFIG_QDU_ECPRICC_1000 is not set
+# CONFIG_SC_CAMCC_7180 is not set
+# CONFIG_SC_CAMCC_8180X is not set
+# CONFIG_SC_DISPCC_7180 is not set
+# CONFIG_SC_GPUCC_7180 is not set
+# CONFIG_SC_LPASSCC_7280 is not set
+# CONFIG_SC_VIDEOCC_7180 is not set
+# CONFIG_SDM_GCC_660 is not set
+# CONFIG_SDM_GPUCC_660 is not set
+# CONFIG_SDM_MMCC_660 is not set
+# CONFIG_SM_CAMCC_4450 is not set
+# CONFIG_SM_CAMCC_7150 is not set
+# CONFIG_SM_CAMCC_8150 is not set
+# CONFIG_SM_CAMCC_8450 is not set
+# CONFIG_SM_DISPCC_4450 is not set
+# CONFIG_SM_DISPCC_6125 is not set
+# CONFIG_SM_DISPCC_6375 is not set
+# CONFIG_SM_DISPCC_7150 is not set
+# CONFIG_SM_GCC_6125 is not set
+# CONFIG_SM_GCC_6375 is not set
+# CONFIG_SM_GCC_7150 is not set
+# CONFIG_SM_GPUCC_4450 is not set
+# CONFIG_SM_GPUCC_6125 is not set
+# CONFIG_SM_GPUCC_6375 is not set
+# CONFIG_SM_LPASSCC_6115 is not set
+# CONFIG_SM_VIDEOCC_7150 is not set
+# CONFIG_SM_VIDEOCC_8150 is not set
+# CONFIG_SM_VIDEOCC_8350 is not set
+# CONFIG_PINCTRL_MAILI is not set
+# CONFIG_INTERCONNECT_QCOM_MAILI is not set
+# CONFIG_QCOM_PAS_TEE is not set
+# CONFIG_SERIAL_8250_MOXA_PCIE is not set
+# CONFIG_ARM64_ERRATUM_2738461 is not set
+# CONFIG_NVIDIA_OLYMPUS_1027_ERRATUM is not set
+# CONFIG_RENESAS_ERRATUM_GEN4GICITS1 is not set
+# CONFIG_NET_VENDOR_ZTE is not set
+# CONFIG_WLAN_VENDOR_MORSEMICRO is not set
+# CONFIG_WLAN_VENDOR_NXP is not set
