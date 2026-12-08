@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.2.0
 
 * Linux 7.3.8 and nerves_system_br 1.35.5 booted on an NVMe Q6A by A/B OTA
   from 7.2.10 and validated; revert to the 7.2.10 slot and back both worked.
