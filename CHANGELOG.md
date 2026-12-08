@@ -7,8 +7,10 @@
   board has never run with CMA or the legacy iptables tables, so none of
   them took effect. `NETFILTER_XTABLES` is now set explicitly (the legacy
   `IP_NF_IPTABLES` select used to supply it) so the existing xt match
-  modules still build. The only resolved-config change is the bare
-  `IP_NF_IPTABLES`/`IP6_NF_IPTABLES` frontends and `NF_LOG_IPV6` turning off.
+  modules still build, and `NETFILTER_XT_TARGET_CHECKSUM` (hidden without
+  `IP_NF_MANGLE` or `NFT_COMPAT`) is dropped. The only resolved-config
+  change is the bare `IP_NF_IPTABLES`/`IP6_NF_IPTABLES` frontends and
+  `NF_LOG_IPV6` turning off.
 * `nerves_system_br` 1.35.3 → 1.35.5: Buildroot 2026.08.1 → 2026.08.2,
   Erlang/OTP 29.1.2 → 29.1.3 and fwup 1.17.2. No package this system
   enables changes version in Buildroot 2026.08.2, and the busybox modalias
