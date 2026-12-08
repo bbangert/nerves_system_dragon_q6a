@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+* `nerves_system_br` 1.35.3 → 1.35.5: Buildroot 2026.08.1 → 2026.08.2,
+  Erlang/OTP 29.1.2 → 29.1.3 and fwup 1.17.2. No package this system
+  enables changes version in Buildroot 2026.08.2, and the busybox modalias
+  patch still applies to its busybox 1.38.0. CI and `.tool-versions` move
+  to OTP 29.1.3 to match the target.
 * **Build without `CONFIG_TRANSPARENT_HUGEPAGE`.** Since Linux 6.16, ext4
   backs regular files with large folios when THP is built, and an mmap write
   fault dirties the whole folio, so a one-byte store wrote back 16 KB-2 MB
