@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+* Linux 7.3.8 and nerves_system_br 1.35.5 booted on an NVMe Q6A by A/B OTA
+  from 7.2.10 and validated; revert to the 7.2.10 slot and back both worked.
+  Only `1dfa000.crypto` (QCE) lost its driver. NPU benchmark p50 41.8-42.7 ms
+  against 42.7-43.2 ms on 7.2.10. Not re-measured: hardware video decode, GPU,
+  WiFi association, UFS boot. Details in docs/validation.md.
 * Kernel config: drop the dead legacy-iptables requests (`IP_NF_*`,
   `IP6_NF_*`) and `CMA_SIZE_MBYTES`. The product is nftables-only and this
   board has never run with CMA or the legacy iptables tables, so none of

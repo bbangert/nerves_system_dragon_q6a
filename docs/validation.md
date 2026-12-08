@@ -6,8 +6,24 @@ bbangert/nerves_system_vagus, with that repo's product layer (BlueZ, the
 container stack) on top, on the nerves_system_br 1.34.4 / Buildroot 2026.05.2
 / toolchain 15.3.0 line or earlier. "This system version" below means that
 target's v0.4.0 (2026-10-12). The current nerves_system_br 1.35.5 /
-Buildroot 2026.08.2 / OTP 29.1.3 / toolchain 15.3.1 / Linux 7.3.8 line is
-build-proof only until it is re-gated.
+Buildroot 2026.08.2 / OTP 29.1.3 / toolchain 15.3.1 / Linux 7.3.8 line has
+been booted on one NVMe board (2026-12-08); only the checks listed under
+"Linux 7.3.8 boot" below were repeated on it, so every other proof date in
+this file is for the older line.
+
+## Linux 7.3.8 boot (2026-12-08)
+
+Linux 7.3.8 booted on a Q6A from NVMe by A/B OTA from 7.2.10 and
+validated; an explicit revert to the 7.2.10 slot and back to 7.3.8 both worked
+(about 50 s each). The only platform device that lost its driver is
+`1dfa000.crypto` (qcrypto/QCE, dropped on purpose); the adsp and cdsp
+remoteprocs run. An NPU benchmark on the same day (yolo26s-qdq, ONNX Runtime
+QNN EP on the HTP/cDSP, software decode, 2 feeds) measured p50 41.8-42.7 ms on
+7.3.8 against 42.7-43.2 ms on 7.2.10, with no kernel messages under load on
+either.
+
+Not re-measured on 7.3.8: hardware video decode (venus/iris), the GPU, WiFi
+association and the UFS-boot variant.
 
 ## Validated stack
 
@@ -25,12 +41,12 @@ ships, or rides on, a newer version than the one its proof covers.
 | Component | Version | Notes |
 |---|---|---|
 | SPI-NOR firmware | EDK2, EFI v2.7 by Qualcomm | Radxa flat_build; provides the (unused-by-default) firmware DT |
-| Kernel | mainline **7.3.8** + 4 patches (`patches/linux/`) | Q6A DTS in-tree. `0001` enables USB3 (USB-only trim of Armbian's USB3/HDMI patch); `0002` enables the UFS controller + PHY (Armbian's qcs6490 series); `0003` is the qmp-ufs HS-G4 PHY init table from Radxa's kernel tree, absent from mainline; `0004` is the PoE+ HAT fan, authored here. Last hardware-validated on 7.2.10, 2026-10-12: OTA from 0.3.3 and boot on an NVMe and a UFS board, A/B revert on the UFS board |
+| Kernel | mainline **7.3.8** + 4 patches (`patches/linux/`) | Q6A DTS in-tree. `0001` enables USB3 (USB-only trim of Armbian's USB3/HDMI patch); `0002` enables the UFS controller + PHY (Armbian's qcs6490 series); `0003` is the qmp-ufs HS-G4 PHY init table from Radxa's kernel tree, absent from mainline; `0004` is the PoE+ HAT fan, authored here. 7.3.8 booted on an NVMe board 2026-12-08 (see above). Last hardware-validated on 7.2.10, 2026-10-12: OTA from 0.3.3 and boot on an NVMe and a UFS board, A/B revert on the UFS board |
 | Devicetree | in-tree `qcom/qcs6490-radxa-dragon-q6a.dtb` (7.3.8) + the three DTS patches above | loaded by GRUB from the active slot; last hardware-validated on the 7.2.10 DTB, 2026-10-12, with the kernel |
-| GRUB | 2.12 (Buildroot), arm64-efi | builtin modules incl. `squash4`, `loadenv`, `fdt`, `regexp` (grub.cfg derives the boot disk from `$root`) |
-| Buildroot | 2026.05.2 via nerves_system_br 1.34.4 | Erlang/OTP 29.0.6; hardware-validated 2026-10-12 (OTA from 0.3.3, boot, container stack) |
-| Toolchain | `aarch64-nerves-linux-gnu` 15.3.0 (glibc) | `-march=armv8.2-a` (no a78.a55 `-mcpu` pair in GCC) |
-| linux-firmware | 20260410 (Buildroot pin) | single source for all qcom blobs |
+| GRUB | 2.14 (Buildroot 2026.08.2), arm64-efi | builtin modules incl. `squash4`, `loadenv`, `fdt`, `regexp` (grub.cfg derives the boot disk from `$root`) |
+| Buildroot | 2026.08.2 via nerves_system_br 1.35.5 | Erlang/OTP 29.1.3; booted on hardware 2026-12-08 with Linux 7.3.8. The 2026-10-12 proofs (OTA from 0.3.3, boot, container stack) ran on 2026.05.2 via nerves_system_br 1.34.4, OTP 29.0.6 |
+| Toolchain | `aarch64-nerves-linux-gnu` 15.3.1 (glibc); the 2026-10-12 proofs ran on 15.3.0 | `-march=armv8.2-a` (no a78.a55 `-mcpu` pair in GCC) |
+| linux-firmware | 20260810 (Buildroot pin; 20260410 on the 2026-10-12 proofs) | single source for all qcom blobs |
 | CDSP firmware | `qcom/qcm6490/cdsp.mbn` = **CDSP.HT.2.5.c3-00134-KODIAK-1** | matched pair with shells below |
 | CDSP shells/skels | hexagon-dsp-binaries `qcm6490/Thundercomm/RB3gen2/CDSP.HT.2.5.c3-00134-KODIAK-1` @ 2113cae | → `/usr/lib/dsp/cdsp` |
 | ADSP firmware | `radxa/dragon-q6a/adsp.mbn` = **ADSP.HT.5.5.c9-00028-KODIAK-2** | + `adspr.jsn`/`adspua.jsn` |

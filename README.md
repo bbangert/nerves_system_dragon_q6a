@@ -58,11 +58,20 @@ Two differences from U-Boot-based Nerves systems:
 
 ## Hardware support
 
-All proofs were taken on the nerves_system_br 1.34.4 / toolchain 15.3.0
-line with Linux 7.2.10 or earlier, while this system was the `dragon_q6a`
+Rows are proven on the nerves_system_br 1.34.4 / toolchain 15.3.0 line with
+Linux 7.2.10 or earlier unless noted, while this system was the `dragon_q6a`
 target of nerves_system_vagus. The current nerves_system_br 1.35.5 /
-toolchain 15.3.1 / Linux 7.3.8 line is build-proof only until re-gated; the
-evidence for every row is in [docs/validation.md](docs/validation.md).
+toolchain 15.3.1 / Linux 7.3.8 line has been booted: 7.3.8 booted on a Q6A
+from NVMe by A/B OTA from 7.2.10 and validated; an explicit revert to the
+7.2.10 slot and back to 7.3.8 both worked (about 50 s each). The only
+platform device that lost its driver is `1dfa000.crypto` (qcrypto/QCE,
+dropped on purpose); the adsp and cdsp remoteprocs run. An NPU benchmark on
+the same day (yolo26s-qdq, ONNX Runtime QNN EP on the HTP/cDSP, software
+decode, 2 feeds) measured p50 41.8-42.7 ms on 7.3.8 against 42.7-43.2 ms on
+7.2.10, with no kernel messages under load on either. Not re-measured on
+7.3.8: hardware video decode (venus/iris), the GPU, WiFi association and the
+UFS-boot variant. Evidence for every row is in
+[docs/validation.md](docs/validation.md).
 
 | Feature | Status | Notes |
 | --- | --- | --- |
