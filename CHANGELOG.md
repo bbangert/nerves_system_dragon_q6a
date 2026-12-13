@@ -2,11 +2,13 @@
 
 ## v0.3.0
 
-Build-proof only so far: this version has not been built or booted. Everything
-below was checked statically; the hardware gate is still to run.
+Built in full and booted on one NVMe Q6A by OTA, through the
+nerves_system_vagus product layer (vagus 0.18.0); measurements are under
+"Measured" below and in docs/validation.md. GRUB 2.16 is shipped but not
+boot-tested.
 
 * `nerves_system_br` 1.35.5 → 1.36.1: Buildroot 2026.08.2 → 2026.11 and
-  Erlang/OTP 29.1.3 → 29.2. Against the Nerves-patched 2026.11 tree every
+  Erlang/OTP 29.1.3 → 29.2 (erts 17.1.3). Against the Nerves-patched 2026.11 tree every
   `BR2_` symbol in `nerves_defconfig` exists, none is in `Config.in.legacy`,
   and the defconfig resolves with every requested value kept. The resolved
   config differs from 2026.08.2's only by symbols that default on
@@ -53,16 +55,55 @@ below was checked statically; the hardware gate is still to run.
   7.4 build fix, the sprintf overlap fix, device IDs, an AIC8800DC variant fix
   and the init-fs fix). The new patch cannot apply to the CRLF
   `aicbluetooth.c`, so that one file is converted to LF before the replay;
-  the two skipped patches are unchanged and stay skipped. Built against the
-  real 7.3.8 tree with this system's defconfig and the aarch64 15.3.1
-  toolchain, the three modules link, `aic_btusb` still registers a BlueZ HCI
+  the two skipped patches are unchanged and stay skipped. In the full build
+  against the 7.3.8 tree the three modules link with vermagic 7.3.8, `aic_btusb` still registers a BlueZ HCI
   (`CONFIG_BLUEDROID` 0), and `aic_load_fw` and `aic8800_fdrv` reference
   `userspace_init_fs` where the `d13d079` modules do not. The firmware
-  directory is unchanged.
+  directory is unchanged. On the board every firmware file uploads without
+  failure; see "Measured".
 * `dragon-q6a-firmware` stays at hexagon-dsp-binaries `2113cae`. Between it
   and the current head the CDSP and ADSP directories this recipe installs
   and the three license files are byte-identical; only other boards' files
   changed, and the tarball grew by about 170 MB.
+
+### Measured
+
+On 2026-12-13, one Dragon Q6A booted from NVMe, updated by OTA to a build of
+this branch with the vagus 0.18.0 product layer. The full Buildroot 2026.11
+build succeeded on the first attempt with no fixes.
+
+* Built: kernel 7.3.8, GRUB 2.16 (`bootaa64.efi`, 892,928 bytes),
+  linux-firmware 20261019, fastrpc 1.0.10, busybox 1.38.0, OpenSSL 3.5.10,
+  OTP 29.2 (erts 17.1.3), wpa_supplicant 2.12, fwup 1.17.2. `aic8800_fdrv.ko`
+  and `aic_load_fw.ko` reference `userspace_init_fs`, which the kernel
+  exports GPL.
+* Booted: firmware validated, kernel 7.3.8. `:crypto.info_lib()` reports
+  OpenSSL 3.5.10, verified TLS 1.3 HTTPS requests succeed, and the supported
+  curve, cipher and hash counts (87/51/19) match the previous build.
+* WiFi/BT: all aic8800 firmware files upload without failure, `wlan0` and
+  `hci0` are present, and a scan returns 11 access points including WPA2 and
+  WPA3-SAE networks. The kernel err/warn messages in dmesg are the same set
+  as on the previous build, including the existing
+  `aic_load_fw ... probe ... failed with error -1` lines.
+* DSP: the adsp and cdsp remoteprocs run; `/dev/fastrpc-adsp`, `-cdsp` and
+  `-cdsp-secure` and the unsuffixed `libcdsprpc.so` are present;
+  `fastrpc_test` reports all applicable tests passed (run on the new build
+  only, with no baseline run on the old one).
+* GPU: `/dev/dri/renderD128` is present.
+
+Not tested:
+
+* **GRUB 2.16 booting.** An OTA does not rewrite `bootaa64.efi` (only the
+  `complete` task does) and no fresh flash was done, so the board booted
+  through the GRUB 2.14 already on its disk. 2.16 is shipped on that basis
+  by decision of the maintainer.
+* WiFi association (no network was configured on the board) and Bluetooth
+  beyond the controller being present.
+* The fastrpc daemons. None runs on the idle board, so 1.0.10's
+  exit-instead-of-retry behaviour was not exercised, and no QNN workload
+  was run.
+* Rendering on the GPU.
+* Anything beyond a 10-minute soak.
 
 ## v0.2.0
 

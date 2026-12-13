@@ -70,8 +70,9 @@ the same day (yolo26s-qdq, ONNX Runtime QNN EP on the HTP/cDSP, software
 decode, 2 feeds) measured p50 41.8-42.7 ms on 7.3.8 against 42.7-43.2 ms on
 7.2.10, with no kernel messages under load on either. Not re-measured on
 7.3.8: hardware video decode (venus/iris), the GPU, WiFi association and the
-UFS-boot variant. nerves_system_br 1.36.1 (Buildroot 2026.11) has not been
-booted on hardware. Evidence for every row is in
+UFS-boot variant. nerves_system_br 1.36.1 (Buildroot 2026.11, kernel 7.3.8) booted on an NVMe
+Q6A by OTA on 2026-12-13 (10-minute soak); its GRUB 2.16 has not been
+boot-tested. Evidence for every row is in
 [docs/validation.md](docs/validation.md).
 
 | Feature | Status | Notes |
