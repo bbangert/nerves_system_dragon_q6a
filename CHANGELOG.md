@@ -95,7 +95,7 @@ Not tested:
 
 * **GRUB 2.16 booting.** An OTA does not rewrite `bootaa64.efi` (only the
   `complete` task does) and no fresh flash was done, so the board booted
-  through the GRUB 2.14 already on its disk. 2.16 is shipped on that basis
+  through the GRUB already on its disk. 2.16 is shipped on that basis
   by decision of the maintainer.
 * WiFi association (no network was configured on the board) and Bluetooth
   beyond the controller being present.
