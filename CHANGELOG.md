@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+* Linux 7.3.8 → 7.3.11. The four `patches/linux` patches apply at
+  `--fuzz=0` with no offsets, and none of the files they touch changed
+  between the two tarballs.
+* `aic8800` and `aic8800-firmware` → radxa-pkg/aic8800 `d0b8883`, the commit
+  of deb release `-12`. Nothing under `src/` or `debian/patches/` changed
+  from `5a7b23b`; the commits only add the release changelog, a man-page
+  step in the Makefile, a `dh_dkms` version override in `debian/rules` and CI
+  files.
+* `dragon-q6a-firmware` → hexagon-dsp-binaries `f37e223`. The CDSP
+  `c3-00134` and ADSP `c9-00028` directories this recipe installs and the
+  three license files are byte-identical to `2113cae`; only other boards'
+  files and tooling changed, and the tarball grew to about 860 MB.
+* `earmark_parser` 1.4.46 → 1.4.49 (docs-only transitive dependency) and
+  `softprops/action-gh-release` 3.0.5 → 3.1.1 in the release job.
+
 ## v0.3.0
 
 Built in full and booted on one NVMe Q6A by OTA, through the
