@@ -24,8 +24,8 @@ booted on one NVMe Q6A by OTA (see "Validated" below).
 Validated: firmware built locally from `main` (the merged dependency update)
 through the nerves_system_vagus product layer and the vagus application, then
 installed by OTA (`fwup` upgrade over SSH) from a 7.3.8 system onto one NVMe
-Q6A on 2026-12-28. The board came back on the new slot, the slot was validated and the
-containers started, Home Assistant Core among them.
+Q6A on 2026-12-28. The board came back on the new slot, the slot was
+validated and the containers started, Home Assistant Core among them.
 
 * A before/after inventory (sound cards, devfreq, RTC, watchdog, thermal
   zones, network interfaces, block devices, DRM, PCI, USB, hwmon, Bluetooth,
@@ -34,14 +34,16 @@ containers started, Home Assistant Core among them.
   the aic8800 modules loaded.
 * The kernel log had one line not in the 7.3.8 capture:
   `Bluetooth: hci0: Opcode 0x2013 failed: -38`.
-* `fastrpc_test -a v68` passed 3/3 on the CDSP under 7.3.11 (2026-12-28).
+* `fastrpc_test -a v68` (fastrpc 1.0.10) passed 3/3 on the CDSP under 7.3.11
+  (2026-12-28).
 
 Not re-run on 7.3.11: the A/B revert, the watchdog gate, a UFS-module boot,
 the Venus decode smoke test, the QAIRT HTP run, WiFi STA association (the
 bench board is on Ethernet), off-board BLE advertising, the BLE
 scan/advertise/WiFi coexistence soak, and a fresh flash. Their proofs in
-docs/validation.md stay dated on the kernel they were last run on. GRUB is
-not replaced by an OTA.
+docs/validation.md stay dated on the kernel they were last run on, and this
+release changes no row of that file, the fastrpc one (v1.0.8, last run on
+7.2.10) included. GRUB is not replaced by an OTA.
 
 ## v0.3.0
 
