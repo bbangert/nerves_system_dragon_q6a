@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## v0.3.1
+
+Dependency refresh. CI ran a full Buildroot build of the dependency-update
+branch (VERSION was still 0.3.0), not of the tagged release. Linux 7.3.11
+booted on one NVMe Q6A by OTA (see "Validated" below).
 
 * Linux 7.3.8 → 7.3.11. The four `patches/linux` patches apply at
   `--fuzz=0` with no offsets, and none of the files they touch changed
@@ -16,6 +20,30 @@
   files and tooling changed, and the tarball grew to about 860 MB.
 * `earmark_parser` 1.4.46 → 1.4.49 (docs-only transitive dependency) and
   `softprops/action-gh-release` 3.0.5 → 3.1.1 in the release job.
+
+Validated: firmware built locally from `main` (the merged dependency update)
+through the nerves_system_vagus product layer and the vagus application, then
+installed by OTA (`fwup` upgrade over SSH) from a 7.3.8 system onto one NVMe
+Q6A on 2026-12-28. The board came back on the new slot, the slot was
+validated and the containers started, Home Assistant Core among them.
+
+* A before/after inventory (sound cards, devfreq, RTC, watchdog, thermal
+  zones, network interfaces, block devices, DRM, PCI, USB, hwmon, Bluetooth,
+  loaded modules) was identical to the 7.3.8 system's. Ethernet was up. With
+  aic8800 `d0b8883` the `wlan0` device and Bluetooth `hci0` were present and
+  the aic8800 modules loaded.
+* The kernel log had one line not in the 7.3.8 capture:
+  `Bluetooth: hci0: Opcode 0x2013 failed: -38`.
+* `fastrpc_test -a v68` (fastrpc 1.0.10) passed 3/3 on the CDSP under 7.3.11
+  (2026-12-28).
+
+Not re-run on 7.3.11: the A/B revert, the watchdog gate, a UFS-module boot,
+the Venus decode smoke test, the QAIRT HTP run, WiFi STA association (the
+bench board is on Ethernet), off-board BLE advertising, the BLE
+scan/advertise/WiFi coexistence soak, and a fresh flash. Their proofs in
+docs/validation.md stay dated on the kernel they were last run on, and this
+release changes no row of that file, the fastrpc one (v1.0.8, last run on
+7.2.10) included. GRUB is not replaced by an OTA.
 
 ## v0.3.0
 
