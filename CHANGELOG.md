@@ -2,8 +2,9 @@
 
 ## v0.3.1
 
-Dependency refresh. Built in CI (a full Buildroot build) but not booted on a
-board; the Linux 7.3.11 kernel has not run on a Q6A.
+Dependency refresh. CI ran a full Buildroot build of the dependency-update
+branch (VERSION was still 0.3.0), not of the tagged release. Linux 7.3.11
+booted on one NVMe Q6A by OTA (see "Validated" below).
 
 * Linux 7.3.8 → 7.3.11. The four `patches/linux` patches apply at
   `--fuzz=0` with no offsets, and none of the files they touch changed
@@ -19,6 +20,23 @@ board; the Linux 7.3.11 kernel has not run on a Q6A.
   files and tooling changed, and the tarball grew to about 860 MB.
 * `earmark_parser` 1.4.46 → 1.4.49 (docs-only transitive dependency) and
   `softprops/action-gh-release` 3.0.5 → 3.1.1 in the release job.
+
+Validated: firmware built locally from `main` (the merged dependency update)
+through the nerves_system_vagus product layer and the vagus application, then
+installed by OTA (`fwup` upgrade over SSH) from a 7.3.8 system onto one NVMe
+Q6A. The board came back on the new slot, the slot was validated and the
+containers started, Home Assistant Core among them.
+
+* A before/after inventory (sound cards, devfreq, RTC, watchdog, thermal
+  zones, network interfaces, block devices, DRM, PCI, USB, hwmon, Bluetooth,
+  loaded modules) was identical to the 7.3.8 system's. Ethernet was up. With
+  aic8800 `d0b8883` the `wlan0` device and Bluetooth `hci0` were present and
+  the aic8800 modules loaded.
+* The kernel log had one line not in the 7.3.8 capture:
+  `Bluetooth: hci0: Opcode 0x2013 failed: -38`.
+
+Not tested: WiFi association (the bench board is on Ethernet); a fresh flash
+of this release; UFS boards. GRUB is not replaced by an OTA.
 
 ## v0.3.0
 
