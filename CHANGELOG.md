@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## v0.3.1
+
+Dependency refresh. Built in CI (a full Buildroot build) but not booted on a
+board; the Linux 7.3.11 kernel has not run on a Q6A.
 
 * Linux 7.3.8 → 7.3.11. The four `patches/linux` patches apply at
   `--fuzz=0` with no offsets, and none of the files they touch changed

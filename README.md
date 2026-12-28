@@ -120,7 +120,7 @@ is not on Hex; depend on this repository):
 
 # in deps():
 {:nerves_system_dragon_q6a,
- github: "bbangert/nerves_system_dragon_q6a", tag: "v0.3.0",
+ github: "bbangert/nerves_system_dragon_q6a", tag: "v0.3.1",
  runtime: false, targets: :dragon_q6a}
 ```
 
